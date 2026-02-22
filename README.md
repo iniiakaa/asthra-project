@@ -4,6 +4,8 @@
 
 **ASTHRA** adalah permainan kartu strategi berbasis web yang terinspirasi dari game Gwent (The Witcher 3), namun dengan tema kerajaan-kerajaan besar Nusantara pada era Hindu-Buddha. Nama "ASTHRA" berasal dari bahasa Sanskerta yang berarti **"Senjata Ilahi"**, melambangkan kekuatan dan kejayaan kerajaan-kerajaan Nusantara.
 
+https://iniiakaa.github.io/asthra-project/
+
 ---
 
 ## 2. Cara Bermain
