@@ -1,0 +1,759 @@
+/* ==========================================================
+   RESPONSIVE — ASTHRA Gwent Clone
+   Breakpoints: 1024px (tablet landscape), 768px (tablet), 480px (phone)
+   ========================================================== */
+
+/* ===== TABLET LANDSCAPE (≤1024px) ===== */
+@media (max-width: 1024px) {
+    .left-panel {
+        width: 130px;
+        min-width: 130px;
+    }
+
+    .box-score {
+        font-size: 2.2rem;
+    }
+
+    .box-stat span {
+        font-size: 1.1rem;
+    }
+
+    :root {
+        --card-w: 70px;
+        --card-h: 98px;
+        --small-card-w: 50px;
+        --small-card-h: 68px;
+    }
+
+    .hand-area {
+        min-height: 105px;
+    }
+
+    .hand-area .card .c-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== TABLET PORTRAIT (≤768px) ===== */
+@media (max-width: 768px) {
+
+    /* --- VARIABLES --- */
+    :root {
+        --card-w: 56px;
+        --card-h: 80px;
+        --small-card-w: 40px;
+        --small-card-h: 56px;
+    }
+
+    body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* --- MENU --- */
+    .menu-content {
+        padding: 24px 16px;
+        max-width: 100%;
+    }
+
+    .game-title {
+        font-size: 2.8rem;
+        letter-spacing: 8px;
+    }
+
+    .game-subtitle {
+        font-size: .7rem;
+        margin-bottom: 28px;
+        letter-spacing: 2px;
+    }
+
+    .faction-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .faction-card {
+        padding: 14px 6px 10px;
+        border-radius: 10px;
+    }
+
+    .faction-card i {
+        font-size: 1.8rem;
+    }
+
+    .diff-btns {
+        flex-wrap: wrap;
+    }
+
+    .diff-btn {
+        padding: 8px 22px;
+        font-size: .8rem;
+    }
+
+    .start-btn {
+        padding: 12px 36px;
+        font-size: .95rem;
+        letter-spacing: 3px;
+        width: 100%;
+    }
+
+    .menu-section {
+        margin-bottom: 22px;
+    }
+
+    /* --- GAME LAYOUT → VERTICAL --- */
+    #game-screen {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 6px;
+        gap: 6px;
+    }
+
+    /* --- LEFT PANEL → TOP INFO BAR --- */
+    .left-panel {
+        flex-direction: row;
+        width: 100%;
+        min-width: unset;
+        gap: 6px;
+        order: -1;
+    }
+
+    .panel-box {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        border-radius: 10px;
+        gap: 6px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .ai-box {
+        border-top: none;
+        border-left: 3px solid var(--red);
+    }
+
+    .player-box {
+        border-bottom: none;
+        border-right: 3px solid var(--blue);
+    }
+
+    .box-header {
+        width: auto;
+        gap: 6px;
+    }
+
+    .faction-icon {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+        font-size: .7rem;
+    }
+
+    .box-label {
+        font-size: .6rem;
+        letter-spacing: 1px;
+    }
+
+    .box-faction {
+        font-size: .45rem;
+    }
+
+    .box-score {
+        font-size: 1.6rem;
+        padding: 4px 10px;
+        width: auto;
+        min-width: 50px;
+    }
+
+    .box-row {
+        width: auto;
+        gap: 4px;
+    }
+
+    .box-lives .gem {
+        width: 16px;
+        height: 16px;
+        font-size: .4rem;
+    }
+
+    .box-stat {
+        padding: 3px 6px;
+    }
+
+    .box-stat span {
+        font-size: .9rem;
+    }
+
+    .box-stat small {
+        font-size: .4rem;
+    }
+
+    /* Round indicator — compact */
+    .panel-round {
+        flex-direction: row;
+        padding: 6px 12px;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .round-text {
+        font-size: .6rem;
+    }
+
+    .turn-text {
+        font-size: .55rem;
+    }
+
+    /* Pass button — inline */
+    .pass-btn {
+        margin-top: 0;
+        padding: 6px 16px;
+        font-size: .65rem;
+        width: auto;
+    }
+
+    /* --- BOARD --- */
+    .right-area {
+        min-width: unset;
+        gap: 4px;
+    }
+
+    .board {
+        min-height: 340px;
+    }
+
+    .weather-col {
+        width: 24px;
+    }
+
+    .weather-slot {
+        font-size: .6rem;
+        border-radius: 4px;
+    }
+
+    .row-label {
+        width: 30px;
+        min-width: 30px;
+    }
+
+    .row-icon {
+        font-size: .45rem;
+    }
+
+    .row-score {
+        font-size: .7rem;
+    }
+
+    .mantra-score {
+        font-size: .6rem;
+    }
+
+    .card-area {
+        gap: 2px;
+        padding: 1px 3px;
+    }
+
+    .board-divider {
+        height: 3px;
+    }
+
+    /* --- CARDS ON BOARD --- */
+    .card {
+        border-radius: 5px;
+    }
+
+    .card .c-power {
+        width: 16px;
+        height: 16px;
+        font-size: .5rem;
+        top: -4px;
+        left: -4px;
+    }
+
+    .card .c-icon {
+        font-size: 1rem;
+        margin-top: 3px;
+    }
+
+    .card .c-name {
+        font-size: .35rem;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        padding: 0 2px;
+        margin-bottom: 1px;
+    }
+
+    /* --- HAND --- */
+    .hand-area {
+        min-height: 88px;
+        gap: 4px;
+        padding: 4px 6px;
+        justify-content: flex-start;
+    }
+
+    .hand-area .card {
+        cursor: pointer;
+    }
+
+    .hand-area .card .c-icon {
+        font-size: 1.3rem;
+    }
+
+    .hand-area .card .c-name {
+        font-size: .42rem;
+    }
+
+    .hand-area .card .c-power {
+        width: 18px;
+        height: 18px;
+        font-size: .6rem;
+        top: -5px;
+        left: -5px;
+    }
+
+    .hand-area .card:hover {
+        transform: translateY(-10px) scale(1.03);
+    }
+
+    .hand-area .card.selected {
+        transform: translateY(-14px) scale(1.05);
+    }
+
+    /* --- TOOLTIP → show above on mobile --- */
+    .card .card-tooltip {
+        width: 130px;
+        padding: 6px 8px;
+        font-size: .55rem;
+    }
+
+    /* --- MODAL --- */
+    .modal {
+        padding: 22px 16px;
+        border-radius: 12px;
+        max-width: 94%;
+    }
+
+    .modal h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal p {
+        font-size: .8rem;
+        margin-bottom: 14px;
+    }
+
+    .modal button {
+        padding: 9px 24px;
+        font-size: .8rem;
+    }
+
+    .modal .modal-cards {
+        gap: 6px;
+        margin: 12px 0;
+    }
+
+    /* --- TOAST --- */
+    #toast {
+        bottom: 12px;
+        padding: 8px 20px;
+        font-size: .75rem;
+        border-radius: 8px;
+    }
+}
+
+/* ===== PHONE (≤480px) ===== */
+@media (max-width: 480px) {
+
+    /* --- VARIABLES --- */
+    :root {
+        --card-w: 48px;
+        --card-h: 68px;
+        --small-card-w: 34px;
+        --small-card-h: 48px;
+    }
+
+    /* --- MENU --- */
+    .game-title {
+        font-size: 2rem;
+        letter-spacing: 5px;
+    }
+
+    .game-subtitle {
+        font-size: .6rem;
+        margin-bottom: 20px;
+    }
+
+    .menu-content {
+        padding: 16px 10px;
+    }
+
+    .faction-card {
+        padding: 10px 4px 8px;
+        gap: 5px;
+        border-radius: 8px;
+    }
+
+    .faction-card i {
+        font-size: 1.4rem;
+    }
+
+    .faction-card span {
+        font-size: .6rem;
+    }
+
+    .faction-card small {
+        font-size: .45rem;
+    }
+
+    .menu-section h3 {
+        font-size: .75rem;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .diff-btn {
+        padding: 7px 16px;
+        font-size: .72rem;
+    }
+
+    .start-btn {
+        padding: 10px 20px;
+        font-size: .85rem;
+        letter-spacing: 2px;
+    }
+
+    /* --- INFO BAR — even more compact --- */
+    .left-panel {
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .panel-box {
+        padding: 6px 8px;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    .faction-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        font-size: .6rem;
+    }
+
+    .box-label {
+        font-size: .55rem;
+    }
+
+    .box-faction {
+        display: none;
+    }
+
+    .box-score {
+        font-size: 1.3rem;
+        padding: 3px 8px;
+        min-width: 40px;
+        border-radius: 6px;
+    }
+
+    .box-lives .gem {
+        width: 14px;
+        height: 14px;
+        font-size: .35rem;
+    }
+
+    .box-stat span {
+        font-size: .75rem;
+    }
+
+    .box-stat small {
+        font-size: .35rem;
+        letter-spacing: 1px;
+    }
+
+    .panel-round {
+        padding: 4px 8px;
+        gap: 4px;
+    }
+
+    .round-text {
+        font-size: .55rem;
+        letter-spacing: 1px;
+    }
+
+    .turn-text {
+        font-size: .5rem;
+    }
+
+    .pass-btn {
+        padding: 5px 12px;
+        font-size: .6rem;
+        letter-spacing: 1px;
+        border-radius: 6px;
+    }
+
+    /* --- BOARD --- */
+    #game-screen {
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .board {
+        min-height: 280px;
+    }
+
+    .weather-col {
+        width: 20px;
+    }
+
+    .weather-slot {
+        font-size: .5rem;
+    }
+
+    .row-label {
+        width: 24px;
+        min-width: 24px;
+    }
+
+    .row-icon {
+        font-size: .4rem;
+    }
+
+    .row-score {
+        font-size: .6rem;
+    }
+
+    .mantra-score {
+        font-size: .5rem;
+    }
+
+    .card-area {
+        gap: 1px;
+        padding: 1px 2px;
+    }
+
+    .board-divider {
+        height: 2px;
+    }
+
+    /* --- CARDS ON BOARD --- */
+    .card {
+        border-radius: 4px;
+        border-width: 1px;
+    }
+
+    .card .c-power {
+        width: 14px;
+        height: 14px;
+        font-size: .42rem;
+        top: -3px;
+        left: -3px;
+        border-width: 1px;
+    }
+
+    .card .c-icon {
+        font-size: .8rem;
+        margin-top: 2px;
+    }
+
+    .card .c-name {
+        font-size: .3rem;
+        margin-bottom: 0;
+        padding: 0 1px;
+    }
+
+    /* --- HAND --- */
+    .hand-area {
+        min-height: 74px;
+        gap: 3px;
+        padding: 3px 4px;
+    }
+
+    .hand-area .card .c-icon {
+        font-size: 1rem;
+    }
+
+    .hand-area .card .c-name {
+        font-size: .36rem;
+    }
+
+    .hand-area .card .c-power {
+        width: 15px;
+        height: 15px;
+        font-size: .5rem;
+        top: -4px;
+        left: -4px;
+    }
+
+    .hand-area .card:hover {
+        transform: translateY(-8px) scale(1.02);
+    }
+
+    .hand-area .card.selected {
+        transform: translateY(-12px) scale(1.04);
+    }
+
+    /* --- TOOLTIP hidden on very small screens --- */
+    .card .card-tooltip {
+        display: none;
+    }
+
+    /* --- MODAL --- */
+    .modal {
+        padding: 16px 12px;
+        border-radius: 10px;
+        max-width: 96%;
+    }
+
+    .modal h2 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .modal p {
+        font-size: .72rem;
+        margin-bottom: 12px;
+    }
+
+    .modal button {
+        padding: 8px 18px;
+        font-size: .75rem;
+        width: 100%;
+    }
+
+    .modal .modal-cards {
+        gap: 4px;
+        margin: 10px 0;
+    }
+
+    /* --- TOAST --- */
+    #toast {
+        bottom: 8px;
+        padding: 6px 16px;
+        font-size: .7rem;
+        border-radius: 6px;
+        max-width: 90%;
+        text-align: center;
+    }
+}
+
+/* ===== VERY SMALL PHONES (≤360px) ===== */
+@media (max-width: 360px) {
+    :root {
+        --card-w: 42px;
+        --card-h: 60px;
+        --small-card-w: 30px;
+        --small-card-h: 42px;
+    }
+
+    .game-title {
+        font-size: 1.6rem;
+        letter-spacing: 3px;
+    }
+
+    .faction-grid {
+        gap: 6px;
+    }
+
+    .faction-card i {
+        font-size: 1.2rem;
+    }
+
+    .faction-card span {
+        font-size: .5rem;
+    }
+
+    .faction-card small {
+        display: none;
+    }
+
+    .board {
+        min-height: 240px;
+    }
+
+    .weather-col {
+        width: 16px;
+    }
+
+    .weather-slot {
+        font-size: .4rem;
+    }
+
+    .row-label {
+        width: 20px;
+        min-width: 20px;
+    }
+
+    .hand-area {
+        min-height: 66px;
+    }
+
+    .left-panel {
+        flex-wrap: wrap;
+    }
+
+    .panel-round {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+/* ===== LANDSCAPE PHONE ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        overflow: auto;
+    }
+
+    #game-screen {
+        flex-direction: row;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .left-panel {
+        flex-direction: column;
+        width: 100px;
+        min-width: 100px;
+    }
+
+    .panel-box {
+        flex-direction: column;
+        padding: 6px;
+    }
+
+    .ai-box {
+        border-left: none;
+        border-top: 3px solid var(--red);
+    }
+
+    .player-box {
+        border-right: none;
+        border-bottom: 3px solid var(--blue);
+    }
+
+    .box-score {
+        font-size: 1.4rem;
+        width: 100%;
+        padding: 3px 0;
+    }
+
+    .board {
+        min-height: unset;
+    }
+
+    .hand-area {
+        min-height: 70px;
+    }
+
+    :root {
+        --card-w: 48px;
+        --card-h: 66px;
+        --small-card-w: 34px;
+        --small-card-h: 46px;
+    }
+}

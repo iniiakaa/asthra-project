@@ -1,0 +1,46 @@
+/* ===== RESET & BASE ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+:root {
+    --bg: #0a0806;
+    --panel: #16120e;
+    --panel-border: #2a2118;
+    --row-bg: #120f0a;
+    --border: #2a2118;
+    --gold: #d4a017;
+    --gold-dim: #8a6c14;
+    --gold-glow: rgba(212, 160, 23, .12);
+    --text: #e8e0d0;
+    --text-dim: #7a6e5e;
+    --red: #c0392b;
+    --blue: #2980b9;
+    --green: #27ae60;
+    --yellow: #f39c12;
+    --mjp: #e63946;
+    --srw: #457b9d;
+    --mtm: #8d6e63;
+    --pjj: #2d6a4f;
+    --card-w: 80px;
+    --card-h: 110px;
+    --small-card-w: 58px;
+    --small-card-h: 78px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.hidden {
+    display: none !important
+}

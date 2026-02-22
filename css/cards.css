@@ -1,0 +1,247 @@
+/* ===== CARDS ===== */
+.card {
+    width: var(--small-card-w);
+    height: var(--small-card-h);
+    background: linear-gradient(160deg, #1a1510, #120e08);
+    border: 2px solid var(--border);
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    transition: .2s;
+    font-size: .65rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .5)
+}
+
+.card .c-power {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0a0806;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: .65rem;
+    z-index: 2
+}
+
+.card .c-icon {
+    font-size: 1.4rem;
+    margin-top: 5px;
+    color: var(--text-dim);
+    transition: .2s
+}
+
+.card .c-name {
+    font-size: .42rem;
+    text-align: center;
+    color: var(--text-dim);
+    padding: 0 3px;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: normal;
+    line-height: 1.2;
+    margin-top: auto;
+    margin-bottom: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word
+}
+
+/* Tooltip */
+.card .card-tooltip {
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: rgba(10, 8, 6, .96);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 8px 10px;
+    width: 155px;
+    color: var(--text);
+    font-size: .6rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: .2s;
+    z-index: 200;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .8);
+    backdrop-filter: blur(4px);
+    text-align: left;
+    white-space: normal
+}
+
+.card:hover .card-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0)
+}
+
+.card-tooltip .tt-title {
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: .7rem;
+    border-bottom: 1px solid rgba(212, 160, 23, .3);
+    padding-bottom: 3px
+}
+
+.card-tooltip .tt-desc {
+    color: var(--text-dim);
+    line-height: 1.4
+}
+
+.card-tooltip b {
+    color: #ccbbaa
+}
+
+/* Card types */
+.card.hero {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #221a08, #1a1204);
+    box-shadow: 0 0 8px rgba(212, 160, 23, .12)
+}
+
+.card.hero .c-power {
+    border-color: var(--gold);
+    color: var(--gold)
+}
+
+.card.hero .c-icon {
+    color: var(--gold)
+}
+
+.card.pusaka-card {
+    border-color: #f39c12;
+    background: linear-gradient(160deg, #2a1c05, #1a1204);
+    box-shadow: 0 0 10px rgba(243, 156, 18, .15)
+}
+
+.card.pusaka-card .c-power {
+    border-color: #f39c12;
+    color: #f39c12
+}
+
+.card.pusaka-card .c-icon {
+    color: #f39c12
+}
+
+.card.spy-card {
+    border-color: var(--red)
+}
+
+.card.spy-card .c-power {
+    border-color: var(--red);
+    color: var(--red)
+}
+
+.card.spy-card .c-icon {
+    color: var(--red)
+}
+
+.card.weather-card {
+    border-color: rgba(100, 180, 255, .5);
+    background: linear-gradient(160deg, #0e1418, #080c10)
+}
+
+.card.weather-card .c-icon {
+    color: #7ecbff
+}
+
+.card.special-card {
+    border-color: #9b59b6;
+    background: linear-gradient(160deg, #160e1a, #0e080f)
+}
+
+.card.special-card .c-icon {
+    color: #bb80e0
+}
+
+.card.mantra-card {
+    border-color: var(--gold-dim);
+    background: linear-gradient(160deg, #1a1508, #120e04)
+}
+
+.card.mantra-card .c-icon {
+    color: var(--gold-dim)
+}
+
+.card.f-majapahit {
+    border-left: 3px solid var(--mjp)
+}
+
+.card.f-sriwijaya {
+    border-left: 3px solid var(--srw)
+}
+
+.card.f-mataram {
+    border-left: 3px solid var(--mtm)
+}
+
+.card.f-pajajaran {
+    border-left: 3px solid var(--pjj)
+}
+
+/* ===== HAND ===== */
+.hand-area {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    min-height: 115px;
+    align-items: flex-end;
+    overflow-x: auto;
+    flex-shrink: 0
+}
+
+.hand-area .card {
+    width: var(--card-w);
+    height: var(--card-h);
+    cursor: pointer
+}
+
+.hand-area .card .c-icon {
+    font-size: 1.8rem
+}
+
+.hand-area .card .c-name {
+    font-size: .52rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    word-break: break-word
+}
+
+.hand-area .card .c-power {
+    width: 22px;
+    height: 22px;
+    font-size: .75rem;
+    top: -8px;
+    left: -8px
+}
+
+.hand-area .card:hover {
+    transform: translateY(-18px) scale(1.05);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .7);
+    border-color: var(--gold);
+    z-index: 100
+}
+
+.hand-area .card:hover .c-icon {
+    color: var(--text)
+}
+
+.hand-area .card.selected {
+    transform: translateY(-22px) scale(1.08);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 160, 23, .35)
+}

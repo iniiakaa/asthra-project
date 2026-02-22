@@ -1,0 +1,129 @@
+/* ===== MODAL ===== */
+#modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, .78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px)
+}
+
+.modal {
+    background: var(--panel);
+    border: 2px solid var(--gold-dim);
+    border-radius: 14px;
+    padding: 34px;
+    max-width: 520px;
+    width: 92%;
+    text-align: center;
+    animation: modalIn .3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6)
+}
+
+.modal h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    letter-spacing: 2px
+}
+
+.modal p {
+    color: var(--text-dim);
+    margin-bottom: 22px;
+    font-size: .9rem
+}
+
+.modal .modal-cards {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 18px 0
+}
+
+.modal button {
+    background: linear-gradient(135deg, #f5d769, #d4a017, #8a6c14);
+    color: #0a0806;
+    border: none;
+    padding: 11px 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+    font-size: .9rem;
+    letter-spacing: 1px
+}
+
+.modal button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 16px rgba(212, 160, 23, .4)
+}
+
+/* ===== TOAST ===== */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--panel);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 11px 30px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: .85rem;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    letter-spacing: .5px
+}
+
+#toast.show {
+    opacity: 1
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes weatherPulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 6px rgba(100, 180, 255, .15)
+    }
+
+    50% {
+        box-shadow: inset 0 0 14px rgba(100, 180, 255, .35)
+    }
+}
+
+@keyframes modalIn {
+    from {
+        transform: scale(.88);
+        opacity: 0
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+.card-enter {
+    animation: cardEnter .25s ease
+}
+
+@keyframes cardEnter {
+    from {
+        transform: scale(.6);
+        opacity: 0
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
