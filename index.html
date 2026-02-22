@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTHRA — Senjata Ilahi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========== MENU SCREEN ========== -->
+    <div id="menu-screen">
+        <div class="menu-content">
+            <h1 class="game-title">ASTHRA</h1>
+            <p class="game-subtitle">अस्त्र — Senjata Ilahi Nusantara</p>
+            <div class="menu-section">
+                <h3>Pilih Kerajaan</h3>
+                <div class="faction-grid" id="player-faction-select">
+                    <div class="faction-card" data-faction="majapahit"><i
+                            class="fa-solid fa-gopuram"></i><span>Majapahit</span><small>Tight Bond + Siege</small>
+                    </div>
+                    <div class="faction-card" data-faction="sriwijaya"><i
+                            class="fa-solid fa-dharmachakra"></i><span>Sriwijaya</span><small>Spy + Card
+                            Advantage</small></div>
+                    <div class="faction-card" data-faction="mataram"><i class="fa-solid fa-om"></i><span>Mataram
+                            Kuno</span><small>Weather + Medic</small></div>
+                    <div class="faction-card" data-faction="pajajaran"><i
+                            class="fa-solid fa-mountain-sun"></i><span>Pajajaran</span><small>Agile + Muster</small>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Tingkat Kesulitan</h3>
+                <div class="diff-btns">
+                    <button class="diff-btn" data-diff="easy">Mudah</button>
+                    <button class="diff-btn active" data-diff="medium">Sedang</button>
+                    <button class="diff-btn" data-diff="hard">Sulit</button>
+                </div>
+            </div>
+            <button id="btn-start" class="start-btn">MULAI PERANG</button>
+        </div>
+    </div>
+
+    <!-- ========== GAME SCREEN ========== -->
+    <div id="game-screen" class="hidden">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <!-- AI Box -->
+            <div class="panel-box ai-box">
+                <div class="box-header">
+                    <div class="faction-icon" id="ai-faction-icon"><i class="fa-solid fa-ghost"></i></div>
+                    <div class="box-title">
+                        <span class="box-label">LAWAN</span>
+                        <span class="box-faction" id="ai-faction-label">?</span>
+                    </div>
+                </div>
+                <div class="box-score" id="ai-total-score">0</div>
+                <div class="box-row">
+                    <div class="box-lives" id="ai-lives"></div>
+                </div>
+                <div class="box-row">
+                    <div class="box-stat"><span id="ai-hand-count">0</span><small>HAND</small></div>
+                    <div class="box-stat"><span id="ai-deck-count">0</span><small>DECK</small></div>
+                </div>
+            </div>
+
+            <!-- Round Info -->
+            <div class="panel-round">
+                <div class="round-text">RONDE <span id="round-num">1</span>/3</div>
+                <div class="turn-text" id="turn-indicator">GILIRAN ANDA</div>
+            </div>
+
+            <!-- Player Box -->
+            <div class="panel-box player-box">
+                <div class="box-header">
+                    <div class="faction-icon" id="player-faction-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="box-title">
+                        <span class="box-label">ANDA</span>
+                        <span class="box-faction" id="player-faction-label">?</span>
+                    </div>
+                </div>
+                <div class="box-score" id="player-total-score">0</div>
+                <div class="box-row">
+                    <div class="box-lives" id="player-lives"></div>
+                </div>
+                <div class="box-row">
+                    <div class="box-stat"><span id="player-deck-count">0</span><small>DECK</small></div>
+                </div>
+                <button id="btn-pass" class="pass-btn">PASS</button>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: BOARD + HAND -->
+        <div class="right-area">
+            <div class="board">
+                <div class="weather-col">
+                    <div class="weather-slot" id="w-siege"><i class="fa-solid fa-cloud-rain"></i></div>
+                    <div class="weather-slot" id="w-ranged"><i class="fa-solid fa-smog"></i></div>
+                    <div class="weather-slot" id="w-melee"><i class="fa-solid fa-snowflake"></i></div>
+                </div>
+                <div class="rows-wrap">
+                    <div class="row" id="row-ai-siege">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-chess-rook"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row" id="row-ai-ranged">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row" id="row-ai-melee">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-khanda"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row mantra-row" id="row-ai-mantra">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-om"></i></div>
+                            <div class="row-score mantra-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+
+                    <div class="board-divider"></div>
+
+                    <div class="row mantra-row" id="row-player-mantra">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-om"></i></div>
+                            <div class="row-score mantra-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row" id="row-player-melee">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-khanda"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row" id="row-player-ranged">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                    <div class="row" id="row-player-siege">
+                        <div class="row-label">
+                            <div class="row-icon"><i class="fa-solid fa-chess-rook"></i></div>
+                            <div class="row-score">0</div>
+                        </div>
+                        <div class="card-area"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hand-area" id="player-hand"></div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+        <div class="modal" id="modal-box"></div>
+    </div>
+    <div id="toast"></div>
+
+    <script src="js/sfx.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
